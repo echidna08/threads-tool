@@ -1,0 +1,20 @@
+node_modules/
+.output/
+.output-instagram/
+.wxt/
+stats.html
+stats-*.json
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+server/secrets.local.md
+release/
+
+# Google OAuth client secret (never commit)
+client_secret_*.json
+
+# 쇼릴 결과물 (render.mjs·sound.mjs로 다시 만든다)
+marketing/showreel/*.mp4
+marketing/showreel/*.wav

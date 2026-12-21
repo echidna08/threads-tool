@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './assets/fonts/pyeojin/pyeojin.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0 0);
+  --primary: oklch(0.17 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.17 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.52 0 0);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.17 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.915 0 0);
+  --input: oklch(0.915 0 0);
+  --ring: oklch(0.7 0 0);
+  --sidebar: oklch(0.27 0.012 262);
+  --sidebar-foreground: oklch(0.87 0.005 262);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(1 0 0 / 10%);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* 의미 색: 성공(가능·PRO) / 경고(안 됨·제한) / 위험(오류·삭제). 이 셋 말고는 회색조만 쓴다 */
+  --success: oklch(0.52 0.12 160);
+  --success-muted: oklch(0.95 0.04 160);
+  --warning: oklch(0.5 0.11 70);
+  --warning-muted: oklch(0.96 0.05 85);
+  --warning-border: oklch(0.88 0.08 85);
+  --danger: oklch(0.55 0.2 27);
+  --danger-muted: oklch(0.95 0.03 27);
+  /* 대표색: 형광펜. 명단에서 "추려낸 것"(셀러·핵심 숫자)에만 칠한다. 글자색으로는 쓰지 않는다 */
+  --mark: oklch(0.91 0.2 123);
+}
+
+/* 인스타 추출기: 대표색을 아이콘 가운데 줄과 같은 분홍으로 (main.tsx 가 html 에 data-platform 을 단다) */
+:root[data-platform='instagram'] {
+  /* 연두 형광펜(명도 0.91)처럼 밝게: 아이콘 줄(#ff5c8a)과 같은 분홍 계열의 형광펜. 검은 글자가 위에 올라가도 가볍게 읽힌다 */
+  --mark: oklch(0.86 0.1 2);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-muted: var(--danger-muted);
+  --color-mark: var(--mark);
+  /* 글자 단계: 11(최소) / 12(xs) / 14(sm) / 16(base) / 18(lg, 팝업 제목·카드 제목) / 20(xl, 숫자) / 28(title, 페이지 제목) / 48(price, 가격 숫자 전용) */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.25rem;
+  --text-price: 3rem;
+  --text-price--line-height: 1;
+  --font-sans: 'PyeojinGothic', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    margin: 0;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/*
+ * 크롬은 확장 페이지에 자체 스타일(extension_fonts.css)을 넣어 body 글꼴을 시스템 글꼴로 강제한다.
+ * 그 규칙은 레이어 밖에 있어서 위 @layer base 의 body 규칙을 이긴다 → 윈도우에서 Segoe UI + 맑은 고딕이 됨.
+ * 같은 규칙이 글자 크기도 75%(12px)로 줄여서, 크기를 따로 안 준 카드 제목 등이 설명보다 작아진다.
+ * 레이어 밖에서 더 강한 선택자(html body)로 글꼴과 크기를 다시 지정한다.
+ * keep-all: 한글이 단어 중간에서 끊기지 않게 (긴 URL은 overflow-wrap 으로 줄바꿈).
+ */
+html body {
+  font-family: 'PyeojinGothic', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  font-size: 1rem;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 형광펜 밑줄: 핵심 숫자에만. 글자 아래 40%만 칠해서 손으로 그은 느낌 */
+.mark {
+  background-image: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.12em;
+}
+
+/* 운영체제에서 "애니메이션 줄이기"를 켠 사용자: 움직임 없이 상태만 바뀌게 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,47 @@
+/*
+ * PyeojinGothic (펴진고딕) — Suh Ji-hwan, SIL Open Font License 1.1
+ * https://github.com/Jihwan-Suh/PyeojinGothic  (LICENSE.txt 참고)
+ * 확장에 번들: Regular(400) / Medium(500) / SemiBold(600) / Bold(700) / ExtraBold(800) / Black(900)
+ */
+@font-face {
+  font-family: 'PyeojinGothic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./PyeojinGothic-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'PyeojinGothic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./PyeojinGothic-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'PyeojinGothic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./PyeojinGothic-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'PyeojinGothic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./PyeojinGothic-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'PyeojinGothic';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./PyeojinGothic-ExtraBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'PyeojinGothic';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./PyeojinGothic-Black.woff2') format('woff2');
+}

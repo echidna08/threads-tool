@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>store shot</title>
+<!-- 크롬 웹스토어 스크린샷(1280x800) 틀. 위에 한 줄 제목, 아래에 실제 화면(sim 페이지)을 창처럼 얹는다.
+     사용: store-shot.html?shot=dashboard  (dashboard | leads | popup | data | report)
+     인스타 추출기: store-shot.html?ig=1&shot=reels  (reels | report | popup | collectors | dashboard) -->
+<style>
+  @font-face { font-family: P; src: url('/store-fonts/PyeojinGothic-ExtraBold.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: P; src: url('/store-fonts/PyeojinGothic-Medium.woff2') format('woff2'); font-weight: 500; }
+  :root { --mark: oklch(0.91 0.2 123); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body { font-family: P, 'PyeojinGothic', 'Malgun Gothic', sans-serif; background: #efefef; color: #111; word-break: keep-all; }
+  .head { position: absolute; left: 80px; top: 58px; right: 80px; }
+  h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h1 mark { background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%); color: inherit; padding: 0 .1em; }
+  p { margin-top: 12px; font-size: 20px; font-weight: 500; color: #555; }
+  .win { position: absolute; left: 80px; right: 80px; top: 200px; height: 660px; border-radius: 16px 16px 0 0; overflow: hidden; background: #fff;
+         box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 60px -20px rgba(0,0,0,.25); }
+  .bar { height: 34px; background: #e9e9e7; display: flex; align-items: center; gap: 7px; padding-left: 14px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #cfcfcc; }
+  .win iframe { border: 0; width: 1400px; height: 900px; transform: scale(.8); transform-origin: 0 0; }
+  /* 팝업 컷: 왼쪽 글, 오른쪽 팝업 */
+  body.popup .head { top: 0; bottom: 0; right: 640px; display: flex; flex-direction: column; justify-content: center; }
+  body.popup h1 { font-size: 52px; }
+  body.popup .win { left: auto; right: 150px; top: 181px; width: 380px; height: 438px; border-radius: 16px; }
+  body.popup .bar { display: none; }
+  body.popup .win iframe { width: 340px; height: 392px; transform: scale(1.1176); }
+</style>
+</head>
+<body>
+<div class="head"><h1 id="t"></h1><p id="s"></p></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i></div><iframe id="f"></iframe></div>
+<script>
+const SHOTS = {
+  dashboard: { src: 'sim-panel.html?store=1&noseed=1&plan=pro#/', t: '모은 사람이 <mark>한눈에</mark>', s: '팔로워·좋아요·답글 목록을 모으면 셀러·브랜드만 형광펜으로 표시돼요.' },
+  leads: { src: 'sim-panel.html?store=1&noseed=1&plan=pro#/leads', t: '팔로워 중 <mark>돈 될 계정</mark>만', s: '소개글·연락처·팔로워 수로 점수를 매겨 셀러, 협업 가능 계정만 추려요.', act: 'leads' },
+  popup: { src: 'sim-popup.html?store=1&noseed=1&plan=pro&page=followers&running=1', t: '스레드 화면에서<br><mark>버튼 한 번</mark>', s: '보고 있는 목록을 자동으로 스크롤하며 모아요. 내 브라우저 안에서만 돌아가요.' },
+  data: { src: 'sim-panel.html?store=1&noseed=1&plan=pro#/data/1', t: '<mark>엑셀</mark>로 바로 받기', s: 'CSV·엑셀·JSON으로 내보내요. 필요한 열만 골라 순서까지 정할 수 있어요.' },
+  report: { src: 'sim-panel.html?store=1&noseed=1&plan=pro#/report', t: '잘 먹힌 <mark>시간과 첫 줄</mark>', s: '잘되는 계정의 글을 모으면 요일·시간대 반응과 첫 줄 패턴을 뽑아 줘요.', act: 'report' },
+};
+// 인스타 추출기 (sim 은 ?ig=1: 릴스·댓글 예시 데이터, 형광펜은 분홍)
+const IG_SHOTS = {
+  reels: { src: 'sim-panel.html?ig=1&store=1&noseed=1&plan=pro#/data/1', t: '릴스 조회수를 <mark>썸네일까지</mark>', s: '조회수·좋아요·영상 길이·음원을 한 줄로. 엑셀엔 썸네일이 그림으로 들어가요.' },
+  report: { src: 'sim-panel.html?ig=1&store=1&noseed=1&plan=pro#/report', t: '몇 초짜리가 <mark>잘 터졌나</mark>', s: '평균 조회수, 좋아요 ÷ 조회수, 영상 길이별 조회수, 잘 먹힌 요일·시간까지.', act: 'report-len' },
+  popup: { src: 'sim-popup.html?ig=1&store=1&noseed=1&plan=pro&page=followers&running=1', t: '인스타 화면에서<br><mark>버튼 한 번</mark>', s: '보고 있는 목록을 천천히 스크롤하며 모아요. 내 브라우저 안에서만 돌아가요.' },
+  collectors: { src: 'sim-panel.html?ig=1&store=1&noseed=1&plan=pro#/collectors', t: '팔로워·댓글·릴스·해시태그 <mark>한곳에서</mark>', s: '지금 보는 화면에서 모을 수 있는 것만 위로 올라와요.' },
+  dashboard: { src: 'sim-panel.html?ig=1&store=1&noseed=1&plan=pro#/', t: '댓글 이벤트 참여자도 <mark>한눈에</mark>', s: '모은 사람을 얼굴로 보고, 댓글 단 사람 중에서 공정하게 추첨해요.' },
+};
+const qs = new URLSearchParams(location.search);
+const IG = qs.get('ig') === '1';
+if (IG) document.documentElement.style.setProperty('--mark', 'oklch(0.86 0.1 2)');
+const id = qs.get('shot') || (IG ? 'reels' : 'dashboard');
+const shot = (IG ? IG_SHOTS : SHOTS)[id];
+document.getElementById('t').innerHTML = shot.t;
+document.getElementById('s').textContent = shot.s;
+if (id === 'popup') document.body.classList.add('popup');
+const f = document.getElementById('f');
+f.src = shot.src;
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function pick(doc, idx) {
+  doc.querySelector('[role=combobox]').click();
+  await sleep(400);
+  doc.querySelectorAll('[role=option]')[idx].click();
+  await sleep(900);
+}
+// 시드 후 iframe이 다시 로드되므로, 데이터가 보일 때까지 기다렸다가 동작
+f.addEventListener('load', async () => {
+  const doc = f.contentDocument;
+  await sleep(1500);
+  if (!f.contentWindow.sessionStorage.getItem('seeded')) return; // 시드 중 → 곧 다시 load
+  if (shot.act === 'leads') {
+    await pick(doc, 1);
+    [...doc.querySelectorAll('button')].find((b) => b.textContent.startsWith('셀러'))?.click();
+  }
+  if (shot.act === 'report-len') {
+    await pick(doc, 0);
+    // 영상 길이 카드 + 조회수 TOP 10 이 보이게
+    const scroller = [...doc.querySelectorAll('*')].find((e) => e.scrollHeight > e.clientHeight + 50 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
+    const card = [...doc.querySelectorAll('[data-slot=card-title], h3, div')].find((e) => e.childElementCount === 0 && e.textContent.startsWith('영상 길이별'));
+    const box = card?.closest('[data-slot=card]') ?? card;
+    if (scroller && box) scroller.scrollTop = box.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 20;
+  }
+  if (shot.act === 'report') {
+    await pick(doc, 0);
+    const scroller = [...doc.querySelectorAll('*')].find((e) => e.scrollHeight > e.clientHeight + 50 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
+    const strip = doc.querySelector('[class*="lg:grid-cols-5"]');
+    if (scroller && strip) scroller.scrollTop = strip.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 20;
+  }
+  await sleep(800);
+  document.title = 'ready';
+});
+</script>
+</body>
+</html>
